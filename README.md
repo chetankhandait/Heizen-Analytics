@@ -219,6 +219,7 @@ For a CLI-only version of steps 6–9, use `scripts/mcp-call.sh …` as shown ab
 | Stack state, Home, deep links, Grafana API value, Metabase objects exactly once, embed path default and Europe, MCP tools and values, cross-product agreement | `node scripts/check.mjs` (read-only) | 28/28 pass on the running demo |
 | Clean install from a fresh copy, setup rerun with no duplicates, full `down`/`up` restart, Grafana stopped (partial MCP result), upstream renames reflected by MCP, setup rerun keeps the renamed title | `scripts/e2e-disposable.sh` uses its own Compose project `heizen-e2e`, ports 18080/13001 and its own volumes, and removes **only** those at the end | passed: fresh install 28/28 (including the first on-demand MCP image build), rerun with no duplicates, restart 28/28, partial result with Grafana down, both renames reflected, renamed title kept after setup rerun |
 | Both embeds render in a real browser with the host nav kept. Metabase Region → Europe changes the total from $4,530.00 to $1,050.00. Refresh and direct links on `/analytics/*` work | Headless Chrome (Playwright) driving the host app | passed (run during development; not scripted in the repo) |
+| An AI client using the tools end to end | Claude Code, headless (`claude -p … --mcp-config .mcp.json`), asked to list dashboards and give Europe's paid revenue | Called `list_dashboards`, then `get_revenue_summary({region:"Europe"})`, and answered **$1,050.00** with links to both dashboards |
 
 ---
 

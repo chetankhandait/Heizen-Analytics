@@ -144,7 +144,7 @@ Metabase guest embed loads from port 3001.
 | `node scripts/check.mjs` (read-only): stack state, Home, deep links, Grafana value, Metabase objects exactly once, embed default and Europe, MCP tools and values, cross-check | 28/28 on the running demo |
 | `scripts/e2e-disposable.sh`, run as its own project on ports 18080/13001 with its own volumes, all removed afterwards | Fresh install 28/28 (including the first on-demand MCP image build). Setup rerun made no duplicates. Restart 28/28. Grafana down → partial MCP result. Renames in both products reflected. Renamed title kept after setup rerun |
 | Headless Chrome driving the host app | Both embeds render under the host nav. Metabase Europe filter shows $1,050.00. Refresh and deep links work |
-| Claude Code | Reads `.mcp.json`. The one-time approval and a tool call through Claude Code were left to the user |
+| Claude Code, headless (`claude -p … --mcp-config .mcp.json`), asked to list dashboards and give Europe's paid revenue | Called `list_dashboards`, then `get_revenue_summary({region:"Europe"})`, and answered **$1,050.00** with links to both dashboards. Interactive use still asks once to approve the project server |
 </details>
 
 <details>
