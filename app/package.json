@@ -1,0 +1,28 @@
+{
+  "name": "heizen-host-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "start": "node server/index.ts"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "jsonwebtoken": "9.0.3",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/jsonwebtoken": "9.0.10",
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "7.18.7",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

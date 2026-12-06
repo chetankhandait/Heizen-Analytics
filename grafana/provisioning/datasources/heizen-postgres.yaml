@@ -1,0 +1,19 @@
+# Version-controlled datasource: Grafana reads the application database as the
+# read-only "analytics_ro" role (SELECT on schema analytics only).
+apiVersion: 1
+datasources:
+  - name: Heizen App DB (read-only)
+    uid: heizen-pg
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: postgres:5432
+    user: analytics_ro
+    isDefault: true
+    editable: false
+    jsonData:
+      database: heizen
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    secureJsonData:
+      password: $ANALYTICS_RO_PASSWORD
