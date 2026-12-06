@@ -13,7 +13,6 @@ export const CURRENCY = 'USD';
 
 export const GRAFANA = {
   dashboardUid: 'heizen-revenue',
-  /** Path prefix under which nginx serves Grafana on the host origin. */
   subPath: '/grafana',
 } as const;
 

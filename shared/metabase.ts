@@ -78,7 +78,6 @@ export class MetabaseClient {
     return (Array.isArray(res) ? res : res.data) as MbItem[];
   }
 
-  /** Returns the object carrying `marker` in its description inside the demo collection, or null. */
   async findByMarker(model: 'dashboard' | 'card', marker: string): Promise<MbItem | null> {
     const collection = await this.findCollection();
     if (!collection) return null;
@@ -102,10 +101,6 @@ export class MetabaseClient {
     return this.requireByMarker('dashboard', METABASE.markers.dashboard);
   }
 
-  /**
-   * Runs a saved question through Metabase's query pipeline (permissions, caching, the card's own SQL).
-   * `region` is bound to the card's `region` template tag only when provided.
-   */
   async runCard(cardId: number, region?: string): Promise<{ cols: string[]; rows: unknown[][] }> {
     let parameters: unknown[] = [];
     if (region) {

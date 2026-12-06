@@ -200,7 +200,6 @@ async function ensureDashboard(collectionId: number, totalId: number, byRegionId
   return dash!.id;
 }
 
-/** Non-admin user for runtime clients (host app + MCP). Idempotent; keeps the password in sync with .env. */
 async function ensureReaderUser() {
   const email = env('METABASE_READER_EMAIL');
   const password = env('METABASE_READER_PASSWORD');

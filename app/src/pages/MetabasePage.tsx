@@ -12,7 +12,6 @@ declare global {
   }
 }
 
-/** Loads Metabase's guest-embed script once per page; it registers the <metabase-dashboard> element. */
 function loadEmbedScript(instanceUrl: string): Promise<void> {
   window.metabaseConfig = { isGuest: true, instanceUrl };
   const src = `${instanceUrl}/app/embed.js`;
@@ -28,8 +27,6 @@ function loadEmbedScript(instanceUrl: string): Promise<void> {
   });
 }
 
-// Metabase guest embed: the host backend resolves the dashboard and signs a short-lived JWT;
-// the browser only ever sees the signed token, never the secret or an admin session.
 export function MetabasePage() {
   const [embed, setEmbed] = useState<Embed | null>(null);
   const [error, setError] = useState<string | null>(null);

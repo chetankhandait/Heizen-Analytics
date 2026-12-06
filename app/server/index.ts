@@ -26,7 +26,6 @@ app.disable('x-powered-by');
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
-/** Home KPI: reads the same analytics view the BI tools use. */
 app.get('/api/summary', async (_req, res) => {
   try {
     const [total, byRegion, all] = await Promise.all([
@@ -50,10 +49,7 @@ app.get('/api/summary', async (_req, res) => {
   }
 });
 
-/**
- * Metabase guest embed: resolve the demo dashboard by marker (no hardcoded id), then sign a
- * short-lived token server-side. The browser receives only the signed token.
- */
+// Guest embed: sign a short-lived token server-side; the browser only receives the token.
 app.get('/api/metabase/embed', async (_req, res) => {
   try {
     const dashboard = await metabase.findDemoDashboard();

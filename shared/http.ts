@@ -11,7 +11,6 @@ export class UpstreamError extends Error {
   }
 }
 
-/** fetch with a bounded timeout and JSON handling; errors are tagged with the upstream source. */
 export async function fetchJson<T = any>(
   source: string,
   url: string,

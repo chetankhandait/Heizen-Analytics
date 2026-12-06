@@ -1,4 +1,3 @@
-// Small inline icons (no icon dependency). Stroke icons inherit currentColor.
 import type { SVGProps } from 'react';
 
 const base = (props: SVGProps<SVGSVGElement>) => ({

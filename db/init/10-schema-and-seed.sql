@@ -45,7 +45,7 @@ COMMENT ON VIEW analytics.paid_orders IS
   'Orders with status = paid. Paid revenue = SUM(amount_usd). Currency: USD. All-time unless filtered.';
 
 -- Read-only BI role: can see the analytics contract only, never app.* directly.
--- (The view executes with its owner''s privileges, so no grant on app.orders is needed.)
+-- (The view runs with its owner's privileges, so no grant on app.orders is needed.)
 GRANT USAGE  ON SCHEMA analytics TO analytics_ro;
 GRANT SELECT ON ALL TABLES IN SCHEMA analytics TO analytics_ro;
 ALTER DEFAULT PRIVILEGES IN SCHEMA analytics GRANT SELECT ON TABLES TO analytics_ro;

@@ -18,7 +18,6 @@ export class GrafanaClient {
     this.timeoutMs = opts.timeoutMs ?? 5000;
   }
 
-  /** Looks up the provisioned demo dashboard by its stable uid; returns the *current* title. */
   async getDemoDashboard(): Promise<GrafanaDashboard> {
     const body = await fetchJson('grafana', `${this.baseUrl}/api/dashboards/uid/${GRAFANA.dashboardUid}`, {
       headers: this.headers,

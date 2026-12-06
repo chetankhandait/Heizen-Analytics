@@ -8,7 +8,6 @@ const NAV = [
   { to: HOST_ROUTES.metabase, label: 'Metabase', Icon: LayersIcon, end: false },
 ];
 
-/** Persistent host chrome: the header stays mounted while routes swap the page (and embedded product) below it. */
 export function Shell() {
   return (
     <div className="shell">

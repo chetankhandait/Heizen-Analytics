@@ -8,7 +8,6 @@ const STATUS_LABEL: Record<ConnStatus, string> = {
   unavailable: 'Unavailable',
 };
 
-/** Host-owned frame around a real embedded product: toolbar (live title + real status) and the embed body. */
 export function EmbedFrame({
   icon,
   title,

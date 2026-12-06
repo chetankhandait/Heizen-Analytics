@@ -4,6 +4,8 @@ An existing app (its own React frontend and Postgres) extended with analytics. *
 as route-level microfrontends inside the host app, both read the app's database through a read-only role, and **one
 MCP server** lets an AI client discover the dashboards and query revenue through the products' own APIs.
 
+**Demo video:** https://drive.google.com/file/d/1tiKvcLEpiyk5viLwueM1FdtZsYjFaDjC/view?usp=sharing
+
 The full write-up, with every design decision explained and the complete verification record, is in
 [docs/DETAILS.md](docs/DETAILS.md).
 
