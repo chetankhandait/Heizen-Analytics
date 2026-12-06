@@ -15,8 +15,8 @@ const env = (name: string) => {
 const pool = new pg.Pool({ connectionString: env('DATABASE_URL'), max: 4, statement_timeout: 5000 });
 const metabase = new MetabaseClient({
   baseUrl: env('METABASE_URL'),
-  email: env('METABASE_ADMIN_EMAIL'),
-  password: env('METABASE_ADMIN_PASSWORD'),
+  email: env('METABASE_USER_EMAIL'),
+  password: env('METABASE_USER_PASSWORD'),
 });
 const METABASE_PUBLIC_URL = env('METABASE_PUBLIC_URL').replace(/\/$/, '');
 const EMBED_SECRET = env('METABASE_EMBEDDING_SECRET_KEY'); // never leaves the server

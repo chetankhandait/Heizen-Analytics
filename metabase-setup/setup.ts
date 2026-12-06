@@ -200,6 +200,25 @@ async function ensureDashboard(collectionId: number, totalId: number, byRegionId
   return dash!.id;
 }
 
+/** Non-admin user for runtime clients (host app + MCP). Idempotent; keeps the password in sync with .env. */
+async function ensureReaderUser() {
+  const email = env('METABASE_READER_EMAIL');
+  const password = env('METABASE_READER_PASSWORD');
+  const res = await mb.api<any>(`/api/user?query=${encodeURIComponent(email)}`);
+  const users: any[] = Array.isArray(res) ? res : res.data;
+  const existing = users.find((u) => u.email === email);
+  if (existing) {
+    await mb.api(`/api/user/${existing.id}/password`, { method: 'PUT', body: JSON.stringify({ password }) });
+    log(`reader user exists (id ${existing.id}, admin: ${existing.is_superuser})`);
+    return;
+  }
+  const created = await mb.api<any>('/api/user', {
+    method: 'POST',
+    body: JSON.stringify({ first_name: 'MCP', last_name: 'Reader', email, password }),
+  });
+  log(`reader user created (id ${created.id}, admin: ${created.is_superuser})`);
+}
+
 async function main() {
   await waitForHealth();
   await ensureAdmin();
@@ -210,9 +229,14 @@ async function main() {
   const byRegionId = await ensureCard(CARDS.byRegion, dbId, collectionId);
   const dashboardId = await ensureDashboard(collectionId, totalId, byRegionId);
 
-  // Self-check: the default total must come back through the saved question.
-  const total = (await mb.runCard(totalId)).rows[0]?.[0];
-  log(`self-check: total paid revenue via card ${totalId} = ${total}`);
+  await ensureReaderUser();
+
+  // Self-check as the runtime (non-admin) user: discovery + saved-question query must work.
+  const reader = new MetabaseClient({ baseUrl: MB_URL, email: env('METABASE_READER_EMAIL'), password: env('METABASE_READER_PASSWORD'), timeoutMs: 15000 });
+  const card = await reader.requireByMarker('card', METABASE.markers.totalCard);
+  await reader.findDemoDashboard();
+  const total = (await reader.runCard(card.id)).rows[0]?.[0];
+  log(`self-check (reader): total paid revenue via card ${card.id} = ${total}`);
   log(`done (dashboard ${dashboardId}, cards ${totalId}/${byRegionId})`);
 }
 

@@ -1,9 +1,10 @@
 name: heizen
 
-x-mb-env: &mb-client-env
+# Runtime clients (host app, MCP server) use a NON-admin Metabase reader created by metabase-setup.
+x-mb-reader-env: &mb-reader-env
   METABASE_URL: http://metabase:3000
-  METABASE_ADMIN_EMAIL: ${METABASE_ADMIN_EMAIL}
-  METABASE_ADMIN_PASSWORD: ${METABASE_ADMIN_PASSWORD}
+  METABASE_USER_EMAIL: ${METABASE_READER_EMAIL}
+  METABASE_USER_PASSWORD: ${METABASE_READER_PASSWORD}
 
 services:
   postgres:
@@ -47,7 +48,7 @@ services:
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/grafana/api/health || exit 1"]
       interval: 5s
       timeout: 3s
       retries: 30
@@ -83,20 +84,27 @@ services:
     restart: unless-stopped
 
   metabase-setup:
-    build: ./metabase-setup
+    build:
+      context: .
+      dockerfile: metabase-setup/Dockerfile
     environment:
-      <<: *mb-client-env
+      METABASE_URL: http://metabase:3000
+      METABASE_ADMIN_EMAIL: ${METABASE_ADMIN_EMAIL}
+      METABASE_ADMIN_PASSWORD: ${METABASE_ADMIN_PASSWORD}
+      METABASE_READER_EMAIL: ${METABASE_READER_EMAIL}
+      METABASE_READER_PASSWORD: ${METABASE_READER_PASSWORD}
       ANALYTICS_RO_PASSWORD: ${ANALYTICS_RO_PASSWORD}
-      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
     depends_on:
       metabase:
         condition: service_healthy
     restart: "no"
 
   app:
-    build: ./app
+    build:
+      context: .
+      dockerfile: app/Dockerfile
     environment:
-      <<: *mb-client-env
+      <<: *mb-reader-env
       DATABASE_URL: postgres://app_user:${APP_DB_PASSWORD}@postgres:5432/heizen
       METABASE_PUBLIC_URL: ${METABASE_PUBLIC_URL}
       METABASE_EMBEDDING_SECRET_KEY: ${METABASE_EMBEDDING_SECRET_KEY}
@@ -128,13 +136,15 @@ services:
   # MCP server: not a long-running service. An MCP client launches it per session over stdio:
   #   docker compose --profile tools run --rm -i -T mcp
   mcp:
-    build: ./mcp
+    build:
+      context: .
+      dockerfile: mcp/Dockerfile
     profiles: ["tools"]
     environment:
-      <<: *mb-client-env
-      GRAFANA_URL: http://grafana:3000
-      GRAFANA_USER: ${GRAFANA_ADMIN_USER}
-      GRAFANA_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      <<: *mb-reader-env
+      # Docker service names: the MCP server runs inside the compose network.
+      GRAFANA_URL: http://grafana:3000/grafana
+      # Browser-facing base URL used to build host routes returned to the client.
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
     stdin_open: true
 
