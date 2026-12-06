@@ -43,8 +43,8 @@ Claude Code (optional) reads the same `.mcp.json`. Open the repo, run `claude`, 
 
 | # | Action | Expected |
 |---|---|---|
-| 1 | Open http://localhost:8080 | Home: 10 orders, 3 regions. **Total paid revenue $4,530.00** |
-| 2 | Click **Grafana** in the top nav | `/analytics/grafana`, nav stays. *Paid Revenue (Grafana)*: **$4,530.00**, plus by-region and monthly bars |
+| 1 | Open http://localhost:8080 | Overview: 10 orders, 3 regions. **Total paid revenue $4,530.00**, plus a share donut and region bars |
+| 2 | Click **Grafana** in the header | `/analytics/grafana`, header stays, frame shows **Connected**. *Paid Revenue (Grafana)*: **$4,530.00**, plus by-region and monthly bars |
 | 3 | Click **Metabase** | `/analytics/metabase`. *Paid Revenue (Metabase)*: **$4,530.00** |
 | 4 | Metabase **Region** filter → **Europe** → **Add filter** | Total becomes **$1,050.00** |
 | 5 | Inspector: **Connect** → **List Tools** | `list_dashboards`, `get_revenue_summary` |

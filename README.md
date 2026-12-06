@@ -198,8 +198,8 @@ to make the first connection instant.
 
 | # | Action | Expected |
 |---|---|---|
-| 1 | Open http://localhost:8080 | **Home** states the dataset (10 orders, 3 regions, only `paid` counts) and shows **Total paid revenue $4,530.00** |
-| 2 | Click **Grafana** in the top nav | URL `/analytics/grafana`. The host nav stays. The Grafana dashboard *Paid Revenue (Grafana)* shows **$4,530.00**, bars APAC $1.10K / Europe $1.05K / North America $2.38K, and a monthly trend |
+| 1 | Open http://localhost:8080 | **Overview** states the dataset (10 orders, 3 regions, only `paid` counts) and shows **Total paid revenue $4,530.00**, a revenue-share donut (53% / 24% / 23%) and bars North America $2,380.00 / APAC $1,100.00 / Europe $1,050.00 |
+| 2 | Click **Grafana** in the header | URL `/analytics/grafana`. The header stays and the frame shows **Connected**. The Grafana dashboard *Paid Revenue (Grafana)* shows **$4,530.00**, bars APAC $1.10K / Europe $1.05K / North America $2.38K, and a monthly trend |
 | 3 | Press refresh | The same page reloads directly on `/analytics/grafana` |
 | 4 | Click **Metabase** | URL `/analytics/metabase`. *Paid Revenue (Metabase)* shows **$4,530.00** and the by-region bar chart |
 | 5 | In Metabase, open the **Region** filter, select **Europe**, click **Add filter** | The total changes to **$1,050.00** and the chart shows only Europe |

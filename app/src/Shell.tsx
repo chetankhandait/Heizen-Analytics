@@ -1,16 +1,33 @@
 import { NavLink, Outlet } from 'react-router';
 import { HOST_ROUTES } from '../../shared/contract.ts';
+import { BarsIcon, GridIcon, LayersIcon } from './icons.tsx';
 
-/** Persistent host chrome: the nav stays mounted while routes swap the embedded product below it. */
+const NAV = [
+  { to: HOST_ROUTES.home, label: 'Overview', Icon: GridIcon, end: true },
+  { to: HOST_ROUTES.grafana, label: 'Grafana', Icon: BarsIcon, end: false },
+  { to: HOST_ROUTES.metabase, label: 'Metabase', Icon: LayersIcon, end: false },
+];
+
+/** Persistent host chrome: the header stays mounted while routes swap the page (and embedded product) below it. */
 export function Shell() {
   return (
     <div className="shell">
       <header className="topbar">
-        <span className="brand">Heizen<span className="brand-sub">Analytics</span></span>
-        <nav aria-label="Primary">
-          <NavLink to={HOST_ROUTES.home} end>Home</NavLink>
-          <NavLink to={HOST_ROUTES.grafana}>Grafana</NavLink>
-          <NavLink to={HOST_ROUTES.metabase}>Metabase</NavLink>
+        <NavLink to={HOST_ROUTES.home} className="wordmark" aria-label="Revenue Workspace home">
+          <span className="wordmark-mark">
+            <LayersIcon width={18} height={18} />
+          </span>
+          <span className="wordmark-text">
+            <strong>revenue</strong>workspace
+          </span>
+        </NavLink>
+        <nav aria-label="Primary" className="topnav">
+          {NAV.map(({ to, label, Icon, end }) => (
+            <NavLink key={to} to={to} end={end}>
+              <Icon />
+              <span>{label}</span>
+            </NavLink>
+          ))}
         </nav>
       </header>
       <main className="content">

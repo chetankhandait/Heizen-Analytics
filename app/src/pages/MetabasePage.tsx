@@ -1,5 +1,8 @@
 import { createElement, useEffect, useState } from 'react';
 import { getJson } from '../api.ts';
+import { EmbedFrame, type ConnStatus } from '../EmbedFrame.tsx';
+import { PageHeader } from '../PageHeader.tsx';
+import { LayersIcon } from '../icons.tsx';
 
 type Embed = { instanceUrl: string; token: string; dashboardId: number; title: string };
 
@@ -44,17 +47,26 @@ export function MetabasePage() {
     };
   }, []);
 
-  if (error) return <p className="embed-status error">Metabase is unavailable: {error}</p>;
-  if (!embed) return <p className="embed-status">Loading Metabase dashboard…</p>;
+  const status: ConnStatus = error ? 'unavailable' : embed ? 'connected' : 'checking';
   return (
-    <div className="embed-page">
-      {createElement('metabase-dashboard', {
-        token: embed.token,
-        'with-title': 'true',
-        'with-downloads': 'false',
-        class: 'embed',
-        style: { display: 'block' },
-      })}
+    <div className="page">
+      <PageHeader title="Metabase" subtitle="Embedded dashboard · guest embed, token signed server-side" />
+      <EmbedFrame icon={<LayersIcon width={18} height={18} />} title={embed?.title ?? 'Metabase dashboard'} status={status}>
+        {error ? (
+          <p className="embed-status">Metabase is unavailable: {error}</p>
+        ) : !embed ? (
+          <p className="embed-status">Loading Metabase dashboard…</p>
+        ) : (
+          // The title is shown by the host toolbar; the Region filter and charts are Metabase's own.
+          createElement('metabase-dashboard', {
+            token: embed.token,
+            'with-title': 'false',
+            'with-downloads': 'false',
+            class: 'embed embed-metabase',
+            style: { display: 'block' },
+          })
+        )}
+      </EmbedFrame>
     </div>
   );
 }
