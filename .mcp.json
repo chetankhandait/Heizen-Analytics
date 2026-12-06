@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "heizen-analytics": {
+      "command": "docker",
+      "args": ["compose", "--profile", "tools", "run", "--rm", "-i", "-T", "mcp"]
+    }
+  }
+}
